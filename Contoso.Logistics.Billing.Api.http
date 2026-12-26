@@ -1,0 +1,26 @@
+@baseUrl = https://localhost:7104
+
+### Rate cards
+GET {{baseUrl}}/api/rate-cards
+
+### Invoice a delivered shipment (reads distance, weight and delivery date from the Shipments module)
+POST {{baseUrl}}/api/invoices
+Content-Type: application/json
+
+{
+  "shipmentNumber": "SHP-0000001"
+}
+
+### Issue
+POST {{baseUrl}}/api/invoices/1/issue
+
+### Payment
+POST {{baseUrl}}/api/invoices/1/payment
+Content-Type: application/json
+
+{
+  "paymentReference": "BACS-20261222-0042"
+}
+
+### Draft invoices
+GET {{baseUrl}}/api/invoices?status=Draft

@@ -1,0 +1,39 @@
+@baseUrl = https://localhost:7101
+
+### Register a vehicle
+POST {{baseUrl}}/api/vehicles
+Content-Type: application/json
+
+{
+  "registration": "LK24 FRT",
+  "type": "RigidTruck",
+  "capacityKg": 12000,
+  "homeDepot": "Daventry"
+}
+
+### Add a driver
+POST {{baseUrl}}/api/drivers
+Content-Type: application/json
+
+{
+  "employeeNumber": "E01234",
+  "fullName": "Sam Patel",
+  "licenceCategory": "C",
+  "licenceExpiry": "2029-06-30",
+  "phone": "+44 7700 900123"
+}
+
+### Available vehicles that can carry 5 t
+GET {{baseUrl}}/api/vehicles?status=Available&minCapacityKg=5000
+
+### Vehicle details
+GET {{baseUrl}}/api/vehicles/1
+
+### Maintenance
+POST {{baseUrl}}/api/vehicles/1/maintenance
+
+###
+DELETE {{baseUrl}}/api/vehicles/1/maintenance
+
+### Health
+GET {{baseUrl}}/health

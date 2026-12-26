@@ -1,0 +1,32 @@
+@baseUrl = https://localhost:7103
+
+### Pick-up scan (dispatches the shipment in the Shipments module)
+POST {{baseUrl}}/api/tracking/SHP-0000001/events
+Content-Type: application/json
+
+{
+  "eventType": "PickedUp",
+  "location": "Daventry DC, bay 12"
+}
+
+### In transit
+POST {{baseUrl}}/api/tracking/SHP-0000001/events
+Content-Type: application/json
+
+{
+  "eventType": "Arrived",
+  "location": "Leeds cross-dock"
+}
+
+### Delivery scan (delivers the shipment and releases the vehicle)
+POST {{baseUrl}}/api/tracking/SHP-0000001/events
+Content-Type: application/json
+
+{
+  "eventType": "Delivered",
+  "location": "Fabrikam, Leeds",
+  "receivedBy": "J. Weber"
+}
+
+### Timeline
+GET {{baseUrl}}/api/tracking/SHP-0000001/events

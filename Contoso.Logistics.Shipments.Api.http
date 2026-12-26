@@ -1,0 +1,33 @@
+@baseUrl = https://localhost:7102
+
+### Book a shipment
+POST {{baseUrl}}/api/shipments
+Content-Type: application/json
+
+{
+  "customerReference": "PO-77812",
+  "shipperName": "Northwind Systems Ltd",
+  "consigneeName": "Fabrikam Integration GmbH",
+  "originCity": "Daventry",
+  "destinationCity": "Leeds",
+  "distanceKm": 210,
+  "weightKg": 4200
+}
+
+### Assign vehicle 1 and driver 1 (checked and reserved by the Fleet module)
+POST {{baseUrl}}/api/shipments/1/assignment
+Content-Type: application/json
+
+{
+  "vehicleId": 1,
+  "driverId": 1
+}
+
+### Shipment by number
+GET {{baseUrl}}/api/shipments/by-number/SHP-0000001
+
+### Cancel
+POST {{baseUrl}}/api/shipments/1/cancellation
+
+### Booked shipments
+GET {{baseUrl}}/api/shipments?status=Booked
