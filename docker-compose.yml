@@ -1,0 +1,17 @@
+services:
+  contoso-logistics:
+    image: contoso-logistics:latest
+    container_name: contoso-logistics
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__FleetDb: ${ConnectionStrings__FleetDb:?set ConnectionStrings__FleetDb}
+    volumes:
+      - contoso-logistics-logs:/app/logs
+      - ./src/Modules/Fleet/appsettings.json:/app/publish/appsettings.json:ro
+    restart: unless-stopped
+
+volumes:
+  contoso-logistics-logs:
