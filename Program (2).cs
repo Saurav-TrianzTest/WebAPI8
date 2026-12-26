@@ -30,7 +30,7 @@ builder.Services.AddHealthChecks().AddDbContextCheck<FleetDbContext>();
 
 var app = builder.Build();
 
-app.UseExceptionHandler();
+app.UseExceptionHandler(new ExceptionHandlerOptions { SuppressDiagnosticsCallback = context => false });
 app.UseStatusCodePages();
 if (app.Environment.IsDevelopment())
 {

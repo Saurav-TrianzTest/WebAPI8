@@ -41,7 +41,7 @@ builder.Services.AddHealthChecks().AddDbContextCheck<BillingDbContext>();
 
 var app = builder.Build();
 
-app.UseExceptionHandler();
+app.UseExceptionHandler(new ExceptionHandlerOptions { SuppressDiagnosticsCallback = context => false });
 app.UseStatusCodePages();
 if (app.Environment.IsDevelopment())
 {

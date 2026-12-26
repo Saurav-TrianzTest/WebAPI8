@@ -36,7 +36,7 @@ builder.Services.AddHealthChecks().AddDbContextCheck<TrackingDbContext>();
 
 var app = builder.Build();
 
-app.UseExceptionHandler();
+app.UseExceptionHandler(new ExceptionHandlerOptions { SuppressDiagnosticsCallback = context => false });
 app.UseStatusCodePages();
 if (app.Environment.IsDevelopment())
 {
